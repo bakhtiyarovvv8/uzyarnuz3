@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="assets/images/uzyarn20house20logo2-206x206.jpg" type="image/x-icon">
+  <meta name="description" content="UZYARN House Textile LLC specializes in producing premium cotton yarn from 100% cotton fiber.">
+  <title>UZYARN House Textile LLC: Your Premier Cotton Yarn Supplier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/socicon/css/styles.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:       #5A9E6F;
+      --green-dark:  #3D7A54;
+      --green-bg:    #E8F5E9;
+      --green-light: #C8E6C9;
+      --white:       #FFFFFF;
+      --off-white:   #F7FBF7;
+      --text:        #1E2D22;
+      --text-mid:    #4A6551;
+      --text-soft:   #7A9A82;
+      --nav-h:       68px;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Jost', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── NAVBAR ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--green-light);
+      display: flex; align-items: center;
+      padding: 0 clamp(1rem, 4vw, 2.5rem);
+      gap: 1rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
+    .nav-brand img { height: 42px; width: 42px; border-radius: 50%; object-fit: cover; }
+    .nav-brand-name {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      font-size: clamp(.82rem, 2vw, 1.1rem); letter-spacing: .03em;
+      color: var(--text); white-space: nowrap;
+    }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+    .nav-icon { font-size: 1.35rem; padding: .35rem; color: var(--text-mid); transition: color .2s; }
+    .nav-icon:hover { color: var(--green); }
+    .nav-phone {
+      background: var(--green); color: #fff !important;
+      padding: .5rem 1.2rem; border-radius: 100px;
+      font-size: .85rem; font-weight: 600; white-space: nowrap;
+      transition: background .2s; display: inline-block;
+    }
+    .nav-phone:hover { background: var(--green-dark); }
+    .nav-toggle {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; width: 34px; height: 34px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-toggle span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: .28s; }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none; position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--white); z-index: 999;
+      border-bottom: 1px solid var(--green-light);
+      box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .nav-drawer.open { display: block; }
+    .nav-drawer-links { display: flex; flex-direction: column; gap: .2rem; margin-bottom: 1rem; }
+    .nav-drawer-links a {
+      padding: .7rem 1rem; border-radius: 8px;
+      font-weight: 500; color: var(--text-mid);
+    }
+    .nav-drawer-links a:hover { background: var(--green-bg); color: var(--green); }
+    .nav-drawer-footer {
+      display: flex; align-items: center; gap: .75rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--green-light); padding-top: 1rem;
+    }
+    .nav-drawer-footer .nav-phone { margin-left: auto; }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: var(--nav-h);
+      position: relative;
+      width: 100%;
+      height: calc(100svh - var(--nav-h));
+      min-height: 400px; max-height: 900px;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+      padding: 0 clamp(1.2rem, 6vw, 4rem) clamp(2rem, 5vw, 4rem);
+    }
+    /* VIDEO wrapper — cover trick */
+    .hero-video {
+      position: absolute; inset: 0; overflow: hidden; background: #0a1a0d;
+    }
+    .hero-video iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: max(100vw, calc(100vh * 16 / 9));
+      height: max(100vh, calc(100vw * 9 / 16));
+      transform: translate(-50%, -50%);
+      pointer-events: none; border: none;
+    }
+    /* Fallback bg shown when JS hides iframe on mobile */
+    .hero-fallback {
+      position: absolute; inset: 0;
+      background: url('assets/images/background1.jpg') center/cover no-repeat;
+      opacity: 0; transition: opacity .4s;
+    }
+    .hero-fallback.show { opacity: 1; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.2) 55%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 7vw, 5.2rem);
+      font-weight: 700; line-height: 1.05; color: #fff;
+      text-shadow: 0 2px 24px rgba(0,0,0,.6);
+      margin-bottom: .6rem;
+    }
+    .hero-content p {
+      font-size: clamp(.85rem, 2.2vw, 1.1rem);
+      font-weight: 300; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(232,245,233,.88);
+      text-shadow: 0 1px 8px rgba(0,0,0,.5);
+    }
+    @media (max-width: 640px) {
+      .hero {
+        align-items: flex-end !important;
+        padding-bottom: clamp(1.5rem, 10vw, 3rem) !important;
+      }
+      .hero-content h1 {
+        font-size: clamp(1.3rem, 7vw, 2rem) !important;
+        margin-bottom: .3rem;
+      }
+      .hero-content p {
+        font-size: clamp(.7rem, 3.5vw, .9rem) !important;
+        letter-spacing: .08em;
+      }
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--green-bg);
+      border-top: 1px solid var(--green-light);
+      border-bottom: 1px solid var(--green-light);
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(1.2rem, 5vw, 2rem);
+      text-align: center;
+    }
+    .cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 3.6rem);
+      font-weight: 700; color: var(--text); margin-bottom: .6rem;
+    }
+    .cta p { color: var(--text-mid); font-size: clamp(.9rem, 2vw, 1.05rem); margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--green); color: #fff;
+      padding: .82rem 2.4rem; border-radius: 100px;
+      font-weight: 600; font-size: clamp(.82rem, 1.8vw, 1rem);
+      letter-spacing: .04em; transition: background .22s, box-shadow .22s;
+      border: none; cursor: pointer;
+    }
+    .btn:hover { background: var(--green-dark); box-shadow: 0 6px 22px rgba(90,158,111,.3); color: #fff; }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: clamp(3rem, 7vw, 6rem) clamp(1.2rem, 5vw, 2.5rem);
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+      font-weight: 600; font-style: italic;
+      color: var(--text); line-height: 1.45;
+      border-left: 3px solid var(--green);
+      padding-left: 1.4rem;
+      position: sticky; top: calc(var(--nav-h) + 1.5rem);
+    }
+    .about-body p { color: var(--text-mid); font-size: clamp(.88rem, 1.8vw, 1rem); line-height: 1.82; margin-bottom: 1rem; }
+
+    /* ── FACTORY PHOTO ── */
+    .factory-img { line-height: 0; width: 100%; overflow: hidden; }
+    .factory-img img {
+      width: 100%;
+      height: clamp(180px, 38vw, 550px);
+      object-fit: cover; object-position: center;
+    }
+
+    /* ── PRODUCTS ── */
+    .products {
+      background: var(--off-white);
+      padding: clamp(3rem, 7vw, 6rem) clamp(1.2rem, 5vw, 2.5rem);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 700; text-align: center; color: var(--text);
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+    .products-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: clamp(1rem, 2.5vw, 1.8rem);
+    }
+    .product-card {
+      background: var(--white); border: 1px solid var(--green-light);
+      border-radius: 1.25rem; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .product-card:hover { box-shadow: 0 10px 34px rgba(90,158,111,.18); transform: translateY(-5px); }
+    .product-card img { width: 100%; height: clamp(160px, 20vw, 230px); object-fit: cover; }
+    .product-info { padding: 1.2rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      font-weight: 600; color: var(--text); margin-bottom: .4rem; line-height: 1.3;
+    }
+    .product-date { font-size: .78rem; color: var(--text-soft); margin-bottom: auto; padding-bottom: 1rem; }
+    .btn-sm {
+      display: inline-block; align-self: flex-start;
+      background: var(--green); color: #fff;
+      padding: .48rem 1.6rem; border-radius: 100px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      transition: background .22s;
+    }
+    .btn-sm:hover { background: var(--green-dark); color: #fff; }
+
+    /* ── VIDEO SECTION 2 ── */
+    .video-wrap {
+      position: relative; width: 100%; overflow: hidden;
+      background: #0a1a0d;
+      /* responsive 16:9 via aspect-ratio */
+      aspect-ratio: 16 / 6;
+      min-height: 220px;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: max(100vw, calc(100% * 16 / 9));
+      height: max(100%, calc(100vw * 9 / 16));
+      transform: translate(-50%, -50%);
+      pointer-events: none; border: none;
+    }
+    .video-wrap-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.28); }
+    /* fallback shown on mobile via media query */
+    .video-fallback {
+      display: none; width: 100%; height: 100%;
+      object-fit: cover; position: absolute; inset: 0;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--green-bg); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+    .gallery .section-title { padding: 0 clamp(1.2rem, 5vw, 2.5rem); }
+    .gallery-track {
+      display: flex; gap: clamp(.75rem, 1.5vw, 1.2rem);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding: 0 clamp(1.2rem, 5vw, 2.5rem) .75rem;
+      scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track img {
+      flex-shrink: 0; scroll-snap-align: start;
+      width: clamp(220px, 28vw, 380px);
+      height: clamp(160px, 20vw, 270px);
+      object-fit: cover; border-radius: 1rem;
+    }
+
+    /* ── SOCIAL ── */
+    .social { padding: clamp(3rem, 6vw, 5rem) 1.5rem; text-align: center; }
+    .social-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .social-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(52px, 8vw, 66px); height: clamp(52px, 8vw, 66px);
+      border-radius: 50%; background: var(--green-bg);
+      border: 1.5px solid var(--green-light);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--green);
+      transition: all .28s;
+    }
+    .social-btn:hover { background: var(--green); color: #fff; border-color: var(--green); transform: translateY(-3px); }
+
+    /* ── FORM ── */
+    .form-section { background: var(--green-bg); border-top: 1px solid var(--green-light); padding: clamp(3rem, 7vw, 6rem) clamp(1.2rem, 5vw, 2.5rem); }
+    .form-inner { max-width: 640px; margin: 0 auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-field { margin-bottom: 1rem; }
+    .form-control {
+      width: 100%; padding: .82rem 1.2rem;
+      border: 1.5px solid var(--green-light); border-radius: 10px;
+      font-family: 'Jost', sans-serif; font-size: clamp(.88rem, 1.8vw, 1rem);
+      color: var(--text); background: var(--white); outline: none;
+      transition: border-color .22s, box-shadow .22s;
+    }
+    .form-control:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(90,158,111,.12); }
+    .form-control::placeholder { color: var(--text-soft); }
+    textarea.form-control { min-height: 130px; resize: vertical; }
+    .form-submit { text-align: center; margin-top: 1.4rem; }
+
+    /* ── CONTACT INFO ── */
+    .contact { background: var(--off-white); padding: clamp(3rem, 7vw, 6rem) clamp(1.2rem, 5vw, 2.5rem); }
+    .contact-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 1.2rem;
+    }
+    .contact-card {
+      background: var(--white); border: 1.5px solid var(--green-light);
+      border-radius: 1.25rem; padding: clamp(1.2rem, 3vw, 1.8rem);
+      transition: box-shadow .3s, transform .3s;
+    }
+    .contact-card:hover { box-shadow: 0 8px 28px rgba(90,158,111,.14); transform: translateY(-3px); }
+    .contact-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 600; color: var(--text); margin-bottom: .65rem;
+    }
+    .contact-card p { color: var(--text-mid); font-size: clamp(.82rem, 1.8vw, .96rem); line-height: 1.65; }
+    .contact-card a { color: var(--green); }
+    .contact-card a:hover { color: var(--green-dark); }
+
+    /* ── MAP ── */
+    .map-wrap {
+      margin: 0 clamp(1rem, 4vw, 2.5rem) 2rem;
+      border: 2.5px solid var(--green); border-radius: 1.5rem; overflow: hidden;
+      display: flex;
+    }
+    .map-sidebar {
+      width: clamp(200px, 26vw, 340px); flex-shrink: 0;
+      background: var(--white); border-right: 2.5px solid var(--green);
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .map-sidebar h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 700; color: var(--text); margin-bottom: 1.2rem;
+    }
+    .map-sidebar ul { display: flex; flex-direction: column; }
+    .map-sidebar li { color: var(--text-mid); font-size: clamp(.8rem, 1.6vw, .94rem); padding: .5rem 0; border-bottom: 1px solid var(--green-light); }
+    .map-sidebar li:last-child { border: none; }
+    .map-sidebar a { color: var(--green); font-weight: 500; }
+    .map-iframe { flex: 1; min-height: 380px; }
+    .map-iframe iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--green-bg); border-top: 2px solid var(--green-light);
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+      text-align: center;
+    }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
+    .footer-links a { font-size: clamp(.82rem, 1.8vw, .96rem); color: var(--text-mid); font-weight: 400; transition: color .2s; }
+    .footer-links a:hover { color: var(--green); }
+    .footer-copy { font-size: .82rem; color: var(--text-soft); border-top: 1px solid var(--green-light); padding-top: 1.2rem; }
+
+    /* ── SCROLL TOP ── */
+    #stt {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; cursor: pointer; z-index: 800;
+      box-shadow: 0 3px 16px rgba(90,158,111,.4);
+      opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+    }
+    #stt.show { opacity: 1; pointer-events: auto; }
+    #stt:hover { transform: translateY(-2px); }
+
+    /* ══════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ══════════════════════════ */
+
+    /* Tablet ≤ 900px */
+    @media (max-width: 900px) {
+      .about { grid-template-columns: 1fr; }
+      .about-quote { position: static; }
+      .map-wrap { flex-direction: column; }
+      .map-sidebar { width: 100%; border-right: none; border-bottom: 2.5px solid var(--green); }
+      .map-iframe { min-height: 320px; }
+      .video-wrap { aspect-ratio: 16 / 7; }
+    }
+
+    /* Mobile ≤ 640px */
+    @media (max-width: 640px) {
+      :root { --nav-h: 58px; }
+      /* Navbar: hide phone, show toggle */
+      .nav-phone { display: none; }
+      .nav-icon.hide-mobile { display: none; }
+      .nav-toggle { display: flex; }
+      /* Hero video stays on mobile */
+      .hero-video { display: block; }
+      /* Form: single column */
+      .form-row { grid-template-columns: 1fr; }
+      /* Video stays on mobile */
+      .video-wrap { aspect-ratio: unset; min-height: 220px; padding-top: 56.25vw; }
+      /* Map */
+      .map-wrap { margin: 0 0 1.5rem; border-radius: 0; border-left: none; border-right: none; }
+      .map-iframe { min-height: 260px; }
+    }
+
+    /* Small ≤ 400px */
+    @media (max-width: 400px) {
+      .hero-content h1 { font-size: 1.75rem; }
+      .product-card img { height: 155px; }
+      .gallery-track img { width: 82vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="top">
+  <a href="#top" class="nav-brand">
+    <img src="assets/images/uzyarn20house20logo2-206x206.jpg" alt="UZYARN">
+    <span class="nav-brand-name">UZYARN HOUSE TEXTILE</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-icon" href="tg://resolve?domain=@Bigbek" title="Telegram">
+      <span class="socicon-telegram socicon"></span>
+    </a>
+    <a class="nav-icon" href="https://wa.me/998771231155" title="WhatsApp">
+      <span class="socicon-whatsapp socicon"></span>
+    </a>
+    <a class="nav-icon hide-mobile" href="https://www.google.com/maps/place/UzYarn+House+Textile/@41.4577763,69.4036509,733m/" title="Map">📍</a>
+    <a class="nav-phone" href="tel:+998771231155">+998 99 299 1155</a>
+    <button class="nav-toggle" id="navBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <nav class="nav-drawer-links">
+    <a href="#top"      onclick="navClose()">Home</a>
+    <a href="#products" onclick="navClose()">Products</a>
+    <a href="#about"    onclick="navClose()">About</a>
+    <a href="#contact"  onclick="navClose()">Contact</a>
+  </nav>
+  <div class="nav-drawer-footer">
+    <a class="nav-icon" href="tg://resolve?domain=@Bigbek"><span class="socicon-telegram socicon" style="color:var(--green)"></span></a>
+    <a class="nav-icon" href="https://wa.me/998771231155"><span class="socicon-whatsapp socicon" style="color:var(--green)"></span></a>
+    <a class="nav-icon" href="https://www.google.com/maps/place/UzYarn+House+Textile/@41.4577763,69.4036509,733m/">📍</a>
+    <a class="nav-phone" href="tel:+998771231155">+998 99 299 1155</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-video" id="heroVideo">
+    <iframe
+      src="https://www.youtube.com/embed/ek3I12nuhtk?autoplay=1&mute=1&loop=1&playlist=ek3I12nuhtk&controls=0&rel=0&playsinline=1&enablejsapi=1"
+      allow="autoplay; encrypted-media; gyroscope"
+      allowfullscreen title="Hero video"></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>UZYARN<br>HOUSE TEXTILE</h1>
+    <p>Yarn made of 100% cotton Fiber</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Start Today</h2>
+  <p>Ready to elevate your textile creations?</p>
+  <a class="btn" href="#contact">Contact Us</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--white)">
+  <div class="about">
+    <div class="about-quote">Crafting quality yarn, UZYARN House Textile delivers excellence.</div>
+    <div class="about-body">
+      <p>Uzyarn House Textile Co.Ltd — a young Uzbek company operating in the textile sector since 2022 for the production of open end yarn. We offer products made of 100% cotton fiber.</p>
+      <p><strong>Softness</strong> — cotton fibers give the yarn a soft and smooth texture. <strong>Breathability</strong> — allows air through, preventing sweating. <strong>Durability</strong> — cotton fibers give strength and durability. <strong>Hygroscopic</strong> — absorbs moisture and stays dry.</p>
+      <p>Areas of use: clothing (T-shirts, shirts, trousers, sweaters), home textiles (towels, bed linen, blankets, carpets), children's products, and industrial technical textiles.</p>
+      <p>The factory produces yarn from Ne10 (Nm17) to Ne40 (Nm68). Contact us to get information about pricing and place an order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTORY PHOTO -->
+<div class="factory-img">
+  <img
+    src="assets/images/3398-saurer20bd2048020plus20in20plant20long20view20gallery-1920x700.jpg"
+    alt="Saurer BD 480 Plus production floor"
+    loading="lazy">
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <h2 class="section-title">Product</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="assets/images/yarn-646x646.jpeg" alt="Cotton yarn 30/1" loading="lazy">
+      <div class="product-info">
+        <div class="product-title">Cotton yarn 30/1 OpenEnd Weaving and Knitting</div>
+        <div class="product-date">July 28, 2025</div>
+        <a class="btn-sm" href="tel:+998771231155">Buy</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="assets/images/chatgpt20image20jul20282020252008-30-5320am-646x646.png" alt="Cotton yarn 24/1" loading="lazy">
+      <div class="product-info">
+        <div class="product-title">Cotton yarn 24/1 OpenEnd Knitting and Weaving</div>
+        <div class="product-date">June 28, 2025</div>
+        <a class="btn-sm" href="tel:+998771231155">Buy</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="assets/images/chatgpt20image20jul20282020252008-29-2820am-646x646.png" alt="Cotton yarn 20/1" loading="lazy">
+      <div class="product-info">
+        <div class="product-title">Cotton yarn 20/1 OpenEnd Weaving and Knitting</div>
+        <div class="product-date">June 28, 2025</div>
+        <a class="btn-sm" href="tel:+998771231155">Buy</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="assets/images/photo-1427241107556-986c434763e3.jpeg" alt="Cotton yarn 16/1" loading="lazy">
+      <div class="product-info">
+        <div class="product-title">Cotton yarn 16/1 OpenEnd Knitting and Weaving</div>
+        <div class="product-date">June 28, 2025</div>
+        <a class="btn-sm" href="tel:+998771231155">Buy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO 2 -->
+<div class="video-wrap">
+  <iframe
+    src="https://www.youtube.com/embed/M_p1uHZ4-dw?start=72&autoplay=1&mute=1&loop=1&playlist=M_p1uHZ4-dw&controls=0&rel=0&playsinline=1"
+    allow="autoplay; encrypted-media; gyroscope"
+    allowfullscreen title="Production video" loading="lazy"></iframe>
+  <div class="video-wrap-overlay"></div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <h2 class="section-title">Cotton Wonders</h2>
+  <div class="gallery-track">
+    <img src="assets/images/photo-1700170726155-fe844921b8b3.jpeg" alt="Cotton" loading="lazy">
+    <img src="assets/images/photo-1598871955918-f369a3f0898a.jpeg" alt="Cotton" loading="lazy">
+    <img src="assets/images/photo-1595301490405-0ae747be39f6.jpeg" alt="Cotton" loading="lazy">
+    <img src="assets/images/photo-1530396220186-53cd210802ef.jpeg" alt="Cotton" loading="lazy">
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social">
+  <h2 class="section-title">Stay Connected</h2>
+  <div class="social-row">
+    <a class="social-btn" href="tg://resolve?domain=@Bigbek" title="Telegram"><span class="socicon-telegram socicon"></span></a>
+    <a class="social-btn" href="#" title="Twitter"><span class="socicon-twitter socicon"></span></a>
+    <a class="social-btn" href="#" title="Instagram"><span class="socicon-instagram socicon"></span></a>
+    <a class="social-btn" href="#" title="YouTube"><span class="socicon-youtube socicon"></span></a>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="contact">
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="form-inner">
+    <form action="https://mobirise.eu/" method="POST">
+      <input type="hidden" name="email" value="JPD4Rz7eCdL0d7AIM/0L3N6QbbReP4ziVVfrmb5ZOW78+3yTZv3w0yCwkuwUmWww6JMn0ljGE4bpJNiYIVJBeGRWlZfF9rdfUj093aCRMLBTpH3S87U3uLiyqiwYqhI/">
+      <div class="form-row">
+        <div><input type="text"  name="name"  placeholder="Name"  class="form-control"></div>
+        <div><input type="email" name="mail"  placeholder="Email" class="form-control"></div>
+      </div>
+      <div class="form-field"><input type="tel" name="phone" placeholder="Phone" class="form-control"></div>
+      <div class="form-field"><textarea name="message" placeholder="Message" class="form-control"></textarea></div>
+      <div class="form-submit"><button type="submit" class="btn">Submit</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT INFO -->
+<section class="contact">
+  <h2 class="section-title">Contact Info</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-card-title">📞 Phone</div>
+      <p><a href="tel:+998771231155">+998 77 123 11 55</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-title">✉️ Email</div>
+      <p><a href="mailto:info@uzyarn.com">info@uzyarn.com</a><br><a href="mailto:sale@uzyarn.com">sale@uzyarn.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-title">📍 Address</div>
+      <p><a href="https://www.google.com/maps/place/UzYarn+House+Textile/@41.4577763,69.4036509,733m/" target="_blank">Uzbekistan, Tashkent</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-title">🕐 Work Hours</div>
+      <p>Mon–Fri: 9am – 6pm</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <div class="map-sidebar">
+    <h5>Contact Us</h5>
+    <ul>
+      <li>Phone: <a href="tel:+998771231155">+998 99 299 11 55</a></li>
+      <li>WhatsApp: <a href="https://wa.me/998771231155">+998 99 299 11 55</a></li>
+      <li>Email: <a href="mailto:info@uzyarn.uz">info@uzyarn.uz</a></li>
+      <li>Address: Uzbekistan, Tashkent</li>
+      <li>Hours: 9:00AM – 6:00PM</li>
+    </ul>
+  </div>
+  <div class="map-iframe">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d175408.31770213158!2d69.21592994962386!3d41.364905055195706!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aeefabc58c6791%3A0x61071bcb74d335ac!2sUzYarn%20House%20Textile!5e1!3m2!1sru!2s!4v1751392707807!5m2!1sru!2s"
+      allowfullscreen loading="lazy" title="UZYARN map">
+    </iframe>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <nav class="footer-links">
+    <a href="#top">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="footer-copy">© 2025 UZYARN House Textile LLC</div>
+</footer>
+
+<div id="stt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+  // Navbar toggle
+  const btn = document.getElementById('navBtn');
+  const drawer = document.getElementById('navDrawer');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+  function navClose() {
+    btn.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    if (!btn.contains(e.target) && !drawer.contains(e.target)) navClose();
+  });
+
+  // Scroll to top
+  const stt = document.getElementById('stt');
+  window.addEventListener('scroll', () => stt.classList.toggle('show', window.scrollY > 400), { passive: true });
+
+  // Navbar shadow on scroll
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 8 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+  }, { passive: true });
+</script>
+</body>
+</html>
